@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Google</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body{
+      margin:0;
+      font-family: Arial, sans-serif;
+      background:#f1f3f4;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+    .container{
+      background:white;
+      padding:30px;
+      border-radius:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.15);
+      text-align:center;
+      width:90%;
+      max-width:400px;
+    }
+    h1{
+      color:#4285f4;
+      font-size:32px;
+      margin-bottom:20px;
+    }
+    input{
+      width:100%;
+      padding:12px;
+      border-radius:25px;
+      border:1px solid #ccc;
+      font-size:16px;
+      outline:none;
+    }
+    button{
+      margin-top:15px;
+      padding:10px 25px;
+      border:none;
+      border-radius:20px;
+      background:#4285f4;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+    }
+    button:hover{
+      background:#3367d6;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Mini Google</h1>
+  <input type="text" id="q" placeholder="Rechercher sur Google...">
+  <br>
+  <button onclick="search()">Rechercher</button>
+</div>
+
+<script>
+function search(){
+  let q = document.getElementById("q").value;
+  if(q.trim() !== ""){
+    window.location.href = "https://www.google.com/search?q=" + encodeURIComponent(q);
+  }
+}
+</script>
+
+</body>
+  </html>
